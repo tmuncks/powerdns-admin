@@ -88,6 +88,13 @@ def create_app(config=None):
     if app.config.get('SESSION_TYPE') == 'sqlalchemy':
         app.config['SESSION_SQLALCHEMY'] = models.db
 
+    # The SQLAlchemy backend races on concurrent saves (MariaDB error 1020).
+    if (app.config.get('SESSION_TYPE') == 'redis'
+            and 'SESSION_REDIS_URL' in os.environ):
+        import redis
+        app.config['SESSION_REDIS'] = redis.from_url(
+            os.environ['SESSION_REDIS_URL'])
+
     Session(app)
 
     # SMTP
