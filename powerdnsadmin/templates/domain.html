@@ -536,7 +536,7 @@
         // Bind navigation protection once. detectUnsavedChanges() only updates
         // state, so repeated edits cannot register duplicate click handlers.
         document.body.addEventListener('click', function (event) {
-            var link = event.target.closest('a.nav-link:not(.no-prompt)');
+            var link = event.target.closest('a.nav-link:not(.no-prompt), .breadcrumb a[href]');
             if (!link || !unsavedChanges) {
                 return;
             }
