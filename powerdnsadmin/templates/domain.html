@@ -3,7 +3,7 @@
 {% block title %}<title>Zone Records - {{ domain.name | pretty_domain_name }} - {{ SITE_NAME }}</title>{% endblock %}
 
 {% block page_header_after %}
-    <div class="pda-unsaved-banner-anchor" id="unsaved-changes-banner-anchor">
+    <div class="pda-unsaved-banner-anchor d-none" id="unsaved-changes-banner-anchor">
         <div class="pda-unsaved-banner" id="unsaved-changes-banner" role="status"
              aria-live="polite" aria-atomic="true" aria-hidden="true">
             <div class="pda-unsaved-banner-inner">
