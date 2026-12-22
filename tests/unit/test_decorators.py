@@ -781,7 +781,14 @@ def test_dynamic_dns_authentication_challenge(flask_app, monkeypatch):
     assert response.headers['WWW-Authenticate'] == 'Basic'
 
     monkeypatch.setattr(decorators, 'current_user', user(authenticated=True))
-    assert call(flask_app, wrapped) is ALLOWED
+    # A user restored from the browser session is not enough.
+    assert call(flask_app, wrapped).status_code == 401
+
+    def via_request_credentials():
+        g._request_loader_authenticated = True
+        return wrapped()
+
+    assert call(flask_app, via_request_credentials) is ALLOWED
 
 
 def test_combined_auth_dispatches_from_present_header(flask_app, monkeypatch):
