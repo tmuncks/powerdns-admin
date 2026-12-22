@@ -683,7 +683,10 @@ def dyndns_login_required(f):
             response = Response(THROTTLE_MESSAGE + '\n', status=429)
             response.headers['Retry-After'] = str(throttled.retry_after)
             return response
-        if authenticated is False:
+        # Only request credentials (Basic/REMOTE_USER): a browser session here
+        # is CSRF-able, since the route is GET and CSRF-exempt.
+        if (authenticated is False
+                or not getattr(g, '_request_loader_authenticated', False)):
             return Response(headers={'WWW-Authenticate': 'Basic'}, status=401)
         return f(*args, **kwargs)
 
