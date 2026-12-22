@@ -434,6 +434,10 @@ def _filter_dashboard_v2_tab(domains, tab_id):
 
 @dashboard_bp.before_request
 def before_request():
+    # Dashboard v2 (preview) is not offered in this deployment.
+    if request.path.startswith('/dashboard/v2/'):
+        abort(404)
+
     # Check if user is anonymous
     g.user = current_user
     login_manager.anonymous_user = Anonymous
