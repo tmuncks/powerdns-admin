@@ -194,7 +194,7 @@
                                                 {% endif %}
                                                 {% if current_user.role.name in ['Administrator', 'Operator'] or allow_user_view_history %}
                                                     <button type="button" title="Changelog"
-                                                            onclick="show_record_changelog('{{ record.name }}','{{ record.type }}',event)"
+                                                            onclick='show_record_changelog({{ record.name|tojson }},{{ record.type|tojson }},event)'
                                                             class="btn btn-primary btn-sm">
                                                         <i class="fa-solid fa-history" aria-hidden="true"></i>
                                                     </button>
