@@ -32,6 +32,9 @@ _SENSITIVE_KEY_NAMES = frozenset({
     'api_key',
     'apikey',
     'x_api_key',
+    # PowerDNS secrets passed through the /servers proxy (TSIG, cryptokeys).
+    'key',
+    'privatekey',
 })
 _SENSITIVE_KEY_PARTS = ('password', 'secret', 'token', 'apikey', 'api_key')
 
