@@ -29,7 +29,7 @@ RUN python3.13 -m venv /opt/venv \
 
 # Same asset steps as upstream's docker/common/Dockerfile.app.
 COPY . /app
-RUN (command -v corepack >/dev/null || npm install -g corepack) \
+RUN (command -v corepack >/dev/null || npm install -g corepack@0.37.0) \
     && corepack enable \
     && yarn install --immutable --inline-builds \
     && rm -rf /app/powerdnsadmin/static/node_modules \
@@ -40,7 +40,8 @@ RUN (command -v corepack >/dev/null || npm install -g corepack) \
     && mkdir -p /app/powerdnsadmin/static/node_modules/@fortawesome/fontawesome-free \
     && cp -a /app/node_modules/@fortawesome/fontawesome-free/webfonts \
         /app/powerdnsadmin/static/node_modules/@fortawesome/fontawesome-free/ \
-    && rm -rf /app/node_modules /app/.yarn/install-state.gz /root/.cache /root/.yarn /root/.npm
+    && rm -rf /app/node_modules /app/.yarn/install-state.gz /root/.cache /root/.yarn /root/.npm \
+    && chmod -R g+rX /app  # runtime user reads the webassets cache via group pda
 
 # --- runtime ------------------------------------------------------------------
 FROM quay.io/rockylinux/rockylinux:10 AS runtime
